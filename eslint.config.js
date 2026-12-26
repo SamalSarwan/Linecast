@@ -1,0 +1,19 @@
+// https://docs.expo.dev/guides/using-eslint/
+const { defineConfig } = require("eslint/config");
+const expoConfig = require("eslint-config-expo/flat");
+const simpleImportSort = require("eslint-plugin-simple-import-sort");
+
+module.exports = defineConfig([
+  expoConfig,
+  {
+    ignores: ["dist/*"],
+  },
+  {
+    plugins: { "simple-import-sort": simpleImportSort },
+    rules: {
+      // Default groups: side effects, packages, "@/" aliases, relative.
+      "simple-import-sort/imports": "error",
+      "simple-import-sort/exports": "error",
+    },
+  },
+]);
