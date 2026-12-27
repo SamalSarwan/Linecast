@@ -1,10 +1,13 @@
 import "@/global.css";
 
+import { ClerkProvider, useAuth } from "@clerk/expo";
+import { tokenCache } from "@clerk/expo/token-cache";
 import { Fraunces_400Regular_Italic } from "@expo-google-fonts/fraunces/400Regular_Italic";
 import { Fraunces_700Bold } from "@expo-google-fonts/fraunces/700Bold";
 import { Inter_400Regular } from "@expo-google-fonts/inter/400Regular";
 import { Inter_500Medium } from "@expo-google-fonts/inter/500Medium";
 import { Inter_700Bold } from "@expo-google-fonts/inter/700Bold";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -13,6 +16,8 @@ import { useEffect } from "react";
 
 import { dark, light } from "@/constants/colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { queryClient } from "@/lib/query/client";
+import { useStudioStore } from "@/store/studio-store";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -37,7 +42,23 @@ const navigationThemes = {
   dark: toNavigationTheme(DarkTheme, dark),
 };
 
+const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY!;
+
+if (!publishableKey) {
+  throw new Error("Add your Clerk Publishable Key to the .env file");
+}
+
 export default function RootLayout() {
+  return (
+    <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
+      <QueryClientProvider client={queryClient}>
+        <RootNavigator />
+      </QueryClientProvider>
+    </ClerkProvider>
+  );
+}
+
+function RootNavigator() {
   const colorScheme = useColorScheme();
   // These names must match fontFamily in src/constants/theme.js.
   const [loaded, error] = useFonts({
@@ -47,7 +68,8 @@ export default function RootLayout() {
     Inter_500Medium,
     Inter_700Bold,
   });
-  const ready = loaded || error;
+  const { isLoaded, isSignedIn } = useAuth();
+  const ready = (loaded || error) && isLoaded;
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();
@@ -57,11 +79,27 @@ export default function RootLayout() {
     if (error) console.error("Fonts failed to load", error);
   }, [error]);
 
+  // Otherwise the next person to sign in could see the last user's data or open project.
+  useEffect(() => {
+    if (isLoaded && !isSignedIn) {
+      queryClient.clear();
+      useStudioStore.getState().setProjectId(null);
+    }
+  }, [isLoaded, isSignedIn]);
+
   if (!ready) return null;
 
   return (
     <ThemeProvider value={navigationThemes[colorScheme]}>
-      <Stack screenOptions={{ headerShown: false }} />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Protected guard={isSignedIn}>
+          <Stack.Screen name="(tabs)" />
+        </Stack.Protected>
+
+        <Stack.Protected guard={!isSignedIn}>
+          <Stack.Screen name="(auth)" />
+        </Stack.Protected>
+      </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>
   );
