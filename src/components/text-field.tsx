@@ -21,8 +21,9 @@ export function TextField({ label, error, ...props }: TextFieldProps) {
         accessibilityLabel={label}
         placeholderTextColor={colors["on-surface-variant"]}
         selectionColor={colors.primary}
+        textAlignVertical={props.multiline ? "top" : undefined}
         {...props}
-        className="h-control rounded-md border-2 border-border bg-surface px-lg font-body text-[14px] tracking-[0px] text-on-surface shadow-hard-sm web:focus:outline-none web:focus:ring-2 web:focus:ring-primary"
+        className={`${props.multiline ? "min-h-[120px] py-md" : "h-control"} rounded-md border-2 border-border bg-surface px-lg font-body text-[14px] tracking-[0px] text-on-surface shadow-hard-sm web:focus:outline-none web:focus:ring-2 web:focus:ring-primary`}
       />
       {error ? (
         <Text role="alert" className="font-body text-body-sm text-error">

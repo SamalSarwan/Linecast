@@ -1,25 +1,45 @@
 import { Pressable, type PressableProps, Text } from "react-native";
 
-type ButtonProps = Omit<PressableProps, "children" | "className"> & {
+type BaseProps = Omit<PressableProps, "children" | "className"> & {
   children: string;
 };
 
-export function Button({ children, disabled, ...props }: ButtonProps) {
+const VARIANTS = {
+  primary: {
+    box: "bg-primary shadow-hard active:bg-primary-pressed active:shadow-hard-sm",
+    text: "text-on-primary",
+  },
+  secondary: {
+    box: "bg-surface shadow-hard-sm active:shadow-none",
+    text: "text-on-surface",
+  },
+};
+
+type ButtonProps = BaseProps & { variant?: keyof typeof VARIANTS };
+
+export function Button({
+  children,
+  disabled,
+  variant = "primary",
+  ...props
+}: ButtonProps) {
   return (
     <Pressable
       role="button"
       disabled={disabled}
       {...props}
-      className={`min-h-[44px] items-center justify-center rounded-md border-2 border-border bg-primary px-[20px] shadow-hard active:translate-x-[1px] active:translate-y-[1px] active:bg-primary-pressed active:shadow-hard-sm ${disabled ? "opacity-50" : ""}`}
+      className={`min-h-[44px] items-center justify-center rounded-md border-2 border-border px-[20px] active:translate-x-[1px] active:translate-y-[1px] ${VARIANTS[variant].box} ${disabled ? "opacity-50" : ""}`}
     >
-      <Text className="font-label text-label-md uppercase text-on-primary">
+      <Text
+        className={`font-label text-label-md uppercase ${VARIANTS[variant].text}`}
+      >
         {children}
       </Text>
     </Pressable>
   );
 }
 
-type TextButtonProps = ButtonProps & {
+type TextButtonProps = BaseProps & {
   /** Plain text before the underlined action. */
   prompt?: string;
 };

@@ -69,7 +69,7 @@ function SyncErrorBar({ onRetry }: { onRetry: () => void }) {
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
-  const { error, retry } = useUserSync();
+  const { hasFailed, retry } = useUserSync();
   return (
     <View className="flex-1">
       <Tabs
@@ -106,7 +106,7 @@ export default function TabsLayout() {
           />
         ))}
       </Tabs>
-      {error ? <SyncErrorBar onRetry={retry} /> : null}
+      {hasFailed ? <SyncErrorBar onRetry={retry} /> : null}
     </View>
   );
 }

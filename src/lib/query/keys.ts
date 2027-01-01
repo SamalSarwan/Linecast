@@ -1,6 +1,7 @@
 // Every key includes the Clerk user id, so one account never sees another's cached data.
 // Detail keys start with their list key, so invalidating a list also refreshes its details.
 export const queryKeys = {
+  userSync: (userId?: string) => ["user-sync", userId] as const,
   projects: (userId?: string) => ["projects", userId] as const,
   project: (userId?: string, projectId?: string) =>
     ["projects", userId, projectId] as const,

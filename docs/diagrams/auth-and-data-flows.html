@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linecast: sign-in and data flows</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Geist', system-ui, sans-serif;background:#f4f7fb;color:#1a2744;padding:48px 24px;line-height:1.55}
+main{max-width:1280px;margin:0 auto}
+h1{font-size:1.75rem;font-weight:400;letter-spacing:-.02em}
+h2{font-size:1.35rem;font-weight:600;margin-bottom:4px}
+.intro,.lead{max-width:75ch;color:#3d4f72}
+nav{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 24px} a{color:#1b4f9c}
+section{border-top:1px solid #b7c3d4;margin-top:48px;padding-top:32px}
+.diagram-container{width:100%;overflow-x:auto;margin:16px 0}
+svg{width:100%;min-width:1280px;display:block}
+ol{columns:2 360px;column-gap:48px;padding-left:24px;font-size:.95rem} li{break-inside:avoid;margin-bottom:8px;padding-left:4px}
+code{font-family:'Geist Mono', ui-monospace, monospace;font-size:.86em;overflow-wrap:anywhere}
+.note{border:1px solid #b7c3d4;border-radius:6px;padding:12px 16px;margin-top:16px;max-width:85ch;background:#fff}
+.files{margin-top:12px;font-size:.85rem;color:#3d4f72}
+</style></head><body><main>
+<h1>Linecast: sign-in and data flows</h1>
+<p class="lead">Read each diagram from top to bottom. The numbers match the steps written below it.</p>
+<nav><a href="#flow-1">1. Sign in and sign up</a><a href="#flow-2">2. App start, user sync and sign out</a><a href="#flow-3">3. How a query reaches your data</a><a href="#flow-4">4. Creating a project</a></nav>
+<section id="flow-1"><h2>1. Sign in and sign up</h2><p class="intro">You prove you own the email address. Clerk checks the code and starts the session. Linecast never sees a password.</p>
+<div class="diagram-container" tabindex="0" role="region" aria-label="Sign in and sign up diagram"><svg viewBox="0 0 1280 844" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sign-in-title sign-in-desc">
+<title id="sign-in-title">Sign in and sign up</title><desc id="sign-in-desc">You prove you own the email address. Clerk checks the code and starts the session. Linecast never sees a password.</desc><defs>
+<marker id="sign-in-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="sign-in-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<marker id="sign-in-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#3d4f72" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect x="72" y="360" width="1136" height="388" rx="4" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.22)"/>
+<line x1="160" y1="88" x2="160" y2="780" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="640" y1="88" x2="640" y2="780" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1120" y1="88" x2="1120" y2="780" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="1116" y="196" width="8" height="52" fill="#e2e8f1" stroke="#3d4f72" stroke-width="0.8"/>
+<rect x="1116" y="328" width="8" height="208" fill="#e2e8f1" stroke="#3d4f72" stroke-width="0.8"/>
+<rect x="72" y="360" width="44" height="20" rx="2" fill="#f4f7fb" stroke="rgba(26,39,68,0.22)"/><text x="94" y="374" fill="#3d4f72" font-size="10" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.1em">ALT</text>
+<line x1="80" y1="604" x2="1200" y2="604" stroke="rgba(26,39,68,0.35)" stroke-dasharray="4,3"/>
+<rect x="80" y="384" width="136" height="16" fill="#f4f7fb"/><text x="84" y="396" fill="#1a2744" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">[code is correct]</text>
+<rect x="80" y="616" width="200" height="16" fill="#f4f7fb"/><text x="84" y="628" fill="#1a2744" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">[code is wrong or expired]</text>
+<line x1="164" y1="156" x2="636" y2="156" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#sign-in-arrow)"/>
+<rect x="348" y="132" width="104" height="16" rx="2" fill="#f4f7fb"/><text x="400" y="144" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">1 ENTER EMAIL</text>
+<line x1="644" y1="200" x2="1116" y2="200" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#sign-in-arrow)"/>
+<rect x="828" y="176" width="104" height="16" rx="2" fill="#f4f7fb"/><text x="880" y="188" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">2 SEND A CODE</text>
+<line x1="1116" y1="244" x2="164" y2="244" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sign-in-open)"/>
+<rect x="794" y="220" width="172" height="16" rx="2" fill="#f4f7fb"/><text x="880" y="232" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">3 EMAIL A 6-DIGIT CODE</text>
+<line x1="164" y1="288" x2="636" y2="288" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#sign-in-arrow)"/>
+<rect x="340" y="264" width="120" height="16" rx="2" fill="#f4f7fb"/><text x="400" y="276" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">4 TYPE THE CODE</text>
+<line x1="644" y1="332" x2="1116" y2="332" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#sign-in-arrow)"/>
+<rect x="816" y="308" width="128" height="16" rx="2" fill="#f4f7fb"/><text x="880" y="320" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">5 CHECK THE CODE</text>
+<line x1="1116" y1="444" x2="644" y2="444" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sign-in-arrow)"/>
+<rect x="838" y="420" width="84" height="16" rx="2" fill="#f4f7fb"/><text x="880" y="432" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">6 VERIFIED</text>
+<line x1="644" y1="488" x2="1116" y2="488" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#sign-in-arrow)"/>
+<rect x="838" y="464" width="84" height="16" rx="2" fill="#f4f7fb"/><text x="880" y="476" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">7 FINALIZE</text>
+<line x1="1116" y1="532" x2="644" y2="532" stroke="#1b4f9c" stroke-width="2" marker-end="url(#sign-in-accent)"/>
+<rect x="812" y="508" width="136" height="16" rx="2" fill="#f4f7fb"/><text x="880" y="520" fill="#1b4f9c" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">8 SESSION STARTED</text>
+<line x1="636" y1="576" x2="164" y2="576" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sign-in-arrow)"/>
+<rect x="354" y="552" width="92" height="16" rx="2" fill="#f4f7fb"/><text x="400" y="564" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">9 SHOW HOME</text>
+<line x1="1116" y1="676" x2="644" y2="676" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sign-in-arrow)"/>
+<rect x="846" y="652" width="68" height="16" rx="2" fill="#f4f7fb"/><text x="880" y="664" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">10 ERROR</text>
+<line x1="636" y1="720" x2="164" y2="720" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sign-in-arrow)"/>
+<rect x="332" y="696" width="136" height="16" rx="2" fill="#f4f7fb"/><text x="400" y="708" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">11 SHOW THE ERROR</text>
+<rect x="72" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="72" y="24" width="176" height="64" rx="6" fill="#ffffff" stroke="#1a2744"/>
+<text x="160" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">You</text><text x="160" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">phone or browser</text>
+<rect x="552" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="552" y="24" width="176" height="64" rx="6" fill="#ffffff" stroke="#1a2744"/>
+<text x="640" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">Linecast app</text><text x="640" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">(auth) screens</text>
+<rect x="1032" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="1032" y="24" width="176" height="64" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c"/>
+<text x="1120" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">Clerk</text><text x="1120" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">sign-in service</text>
+<line x1="72" y1="800" x2="1208" y2="800" stroke="rgba(26,39,68,0.12)"/>
+<line x1="72" y1="820" x2="104" y2="820" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#sign-in-arrow)"/><text x="116" y="824" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">Request or action</text>
+<line x1="312" y1="820" x2="344" y2="820" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sign-in-arrow)"/><text x="356" y="824" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">Reply</text>
+<line x1="552" y1="820" x2="584" y2="820" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sign-in-open)"/><text x="596" y="824" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">Sent, no reply expected</text>
+<line x1="792" y1="820" x2="824" y2="820" stroke="#1b4f9c" stroke-width="2" marker-end="url(#sign-in-accent)"/><text x="836" y="824" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">The key moment</text>
+<rect x="1032" y="812" width="32" height="16" rx="2" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.22)"/><text x="1076" y="824" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">ALT: one part happens</text>
+</svg></div>
+<ol><li>You enter your email. Signing up also asks for your first and last name.</li><li>Sign in calls <code>emailCode.sendCode</code>. Sign up calls <code>signUp.create</code>, then <code>sendEmailCode</code>.</li><li>Clerk sends the email, and the app opens the verify screen.</li><li>You type the six digits.</li><li>The app calls <code>verifyCode</code> (sign in) or <code>verifyEmailCode</code> (sign up).</li><li>Clerk marks the attempt as complete.</li><li>The app calls <code>finalize()</code> to start the session.</li><li><strong>You are now signed in</strong>, and Clerk can issue tokens for you.</li><li><code>isSignedIn</code> becomes true, so the root layout swaps the auth screens for the tabs.</li><li>Clerk refuses the code.</li><li>The app clears the boxes so you can try again or tap Resend code.</li></ol>
+<p class="note"><strong>Good to know:</strong> If you sign in with an email that has no account, step 2 fails and the app suggests creating one.</p>
+<p class="files">Code: <code>src/app/(auth)/sign-in.tsx</code> · <code>src/app/(auth)/sign-up.tsx</code> · <code>src/app/(auth)/verify.tsx</code></p></section><section id="flow-2"><h2>2. App start, user sync and sign out</h2><p class="intro">Clerk knows who you are, but your projects live in Supabase. The sync copies you into its users table so other tables can point to you.</p>
+<div class="diagram-container" tabindex="0" role="region" aria-label="App start, user sync and sign out diagram"><svg viewBox="0 0 1280 944" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="app-start-title app-start-desc">
+<title id="app-start-title">App start, user sync and sign out</title><desc id="app-start-desc">Clerk knows who you are, but your projects live in Supabase. The sync copies you into its users table so other tables can point to you.</desc><defs>
+<marker id="app-start-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="app-start-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<marker id="app-start-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#3d4f72" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect x="72" y="316" width="1136" height="404" rx="4" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.22)"/>
+<line x1="160" y1="88" x2="160" y2="880" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="88" x2="480" y2="880" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="800" y1="88" x2="800" y2="880" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1120" y1="88" x2="1120" y2="880" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="72" y="316" width="44" height="20" rx="2" fill="#f4f7fb" stroke="rgba(26,39,68,0.22)"/><text x="94" y="330" fill="#3d4f72" font-size="10" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.1em">ALT</text>
+<line x1="80" y1="536" x2="1200" y2="536" stroke="rgba(26,39,68,0.35)" stroke-dasharray="4,3"/>
+<rect x="80" y="340" width="92" height="16" fill="#f4f7fb"/><text x="84" y="352" fill="#1a2744" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">[signed in]</text>
+<rect x="80" y="548" width="96" height="16" fill="#f4f7fb"/><text x="84" y="560" fill="#1a2744" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">[signed out]</text>
+<line x1="164" y1="156" x2="476" y2="156" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#app-start-arrow)"/>
+<rect x="250" y="132" width="140" height="16" rx="2" fill="#f4f7fb"/><text x="320" y="144" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">1 READ SAVED LOGIN</text>
+<line x1="476" y1="200" x2="164" y2="200" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#app-start-arrow)"/>
+<rect x="250" y="176" width="140" height="16" rx="2" fill="#f4f7fb"/><text x="320" y="188" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">2 TOKEN OR NOTHING</text>
+<line x1="164" y1="244" x2="796" y2="244" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#app-start-arrow)"/>
+<rect x="250" y="220" width="140" height="16" rx="2" fill="#f4f7fb"/><text x="320" y="232" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">3 LOAD THE SESSION</text>
+<line x1="796" y1="288" x2="164" y2="288" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#app-start-arrow)"/>
+<rect x="570" y="264" width="140" height="16" rx="2" fill="#f4f7fb"/><text x="640" y="276" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">4 SIGNED IN OR NOT</text>
+<path d="M 164 400 H 192 Q 200 400 200 408 V 412 Q 200 420 192 420 H 168" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#app-start-arrow)"/>
+<text x="212" y="414" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">5 SHOW THE TABS</text>
+<line x1="164" y1="464" x2="1116" y2="464" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#app-start-arrow)"/>
+<rect x="246" y="440" width="148" height="16" rx="2" fill="#f4f7fb"/><text x="320" y="452" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">6 SAVE USER DETAILS</text>
+<line x1="1116" y1="508" x2="164" y2="508" stroke="#1b4f9c" stroke-width="2" marker-end="url(#app-start-accent)"/>
+<rect x="896" y="484" width="128" height="16" rx="2" fill="#f4f7fb"/><text x="960" y="496" fill="#1b4f9c" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">7 USER IS SYNCED</text>
+<path d="M 164 608 H 192 Q 200 608 200 616 V 620 Q 200 628 192 628 H 168" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#app-start-arrow)"/>
+<text x="212" y="622" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">8 CLEAR SAVED DATA</text>
+<path d="M 164 672 H 192 Q 200 672 200 680 V 684 Q 200 692 192 692 H 168" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#app-start-arrow)"/>
+<text x="212" y="686" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">9 SHOW SIGN-IN</text>
+<text x="172" y="764" fill="#4a6285" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">Later, when you tap Sign out in Settings:</text>
+<line x1="164" y1="808" x2="796" y2="808" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#app-start-arrow)"/>
+<rect x="274" y="784" width="92" height="16" rx="2" fill="#f4f7fb"/><text x="320" y="796" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">10 SIGN OUT</text>
+<line x1="796" y1="852" x2="164" y2="852" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#app-start-arrow)"/>
+<rect x="576" y="828" width="128" height="16" rx="2" fill="#f4f7fb"/><text x="640" y="840" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">11 SESSION ENDED</text>
+<rect x="72" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="72" y="24" width="176" height="64" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c"/>
+<text x="160" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">Linecast app</text><text x="160" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">root layout + tabs</text>
+<rect x="392" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="392" y="24" width="176" height="64" rx="6" fill="#ffffff" stroke="#1a2744"/>
+<text x="480" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">Secure storage</text><text x="480" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">on the device</text>
+<rect x="712" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="712" y="24" width="176" height="64" rx="6" fill="#ffffff" stroke="#1a2744"/>
+<text x="800" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">Clerk</text><text x="800" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">sign-in service</text>
+<rect x="1032" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="1032" y="24" width="176" height="64" rx="6" fill="#ffffff" stroke="#1a2744"/>
+<text x="1120" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">Supabase</text><text x="1120" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">users table</text>
+<line x1="72" y1="900" x2="1208" y2="900" stroke="rgba(26,39,68,0.12)"/>
+<line x1="72" y1="920" x2="104" y2="920" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#app-start-arrow)"/><text x="116" y="924" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">Request or action</text>
+<line x1="312" y1="920" x2="344" y2="920" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#app-start-arrow)"/><text x="356" y="924" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">Reply</text>
+<line x1="552" y1="920" x2="584" y2="920" stroke="#1b4f9c" stroke-width="2" marker-end="url(#app-start-accent)"/><text x="596" y="924" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">The key moment</text>
+<rect x="792" y="912" width="32" height="16" rx="2" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.22)"/><text x="836" y="924" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">ALT: one part happens</text>
+</svg></div>
+<ol><li>On iOS and Android, Clerk reads its saved token from the device's encrypted storage. In a browser, Clerk manages this itself.</li><li>There is a token only if you signed in before.</li><li>Clerk loads your session. The splash screen stays until this and the fonts are ready.</li><li>The app now has <code>isSignedIn</code>.</li><li>The root layout shows Home, Studio, Voices and Library.</li><li><code>useUserSync</code> upserts your Clerk ID, email, name and picture: it adds your row or updates it.</li><li><strong><code>isSynced</code> becomes true.</strong> Only now can you create projects.</li><li>The query cache and open project are cleared, so the next person can't see them.</li><li>The root layout shows the auth screens.</li><li>Settings calls <code>signOut()</code>.</li><li><code>isSignedIn</code> becomes false, so steps 8 and 9 run.</li></ol>
+<p class="note"><strong>Good to know:</strong> If the sync fails, the tabs show &ldquo;Couldn&rsquo;t sync your account&rdquo; with a Retry button. Offline, it waits and continues when you reconnect.</p>
+<p class="files">Code: <code>src/app/_layout.tsx</code> · <code>src/app/(tabs)/_layout.tsx</code> · <code>src/hooks/use-user-sync.ts</code> · <code>src/app/settings.tsx</code></p></section><section id="flow-3"><h2>3. How a query reaches your data</h2><p class="intro">The key says which app is calling. The Clerk token says which user is calling. Row Level Security (RLS) decides which rows that user gets.</p>
+<div class="diagram-container" tabindex="0" role="region" aria-label="How a query reaches your data diagram"><svg viewBox="0 0 1280 796" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="data-request-title data-request-desc">
+<title id="data-request-title">How a query reaches your data</title><desc id="data-request-desc">The key says which app is calling. The Clerk token says which user is calling. Row Level Security (RLS) decides which rows that user gets.</desc><defs>
+<marker id="data-request-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="data-request-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<marker id="data-request-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#3d4f72" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect x="72" y="336" width="1136" height="364" rx="4" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.22)"/>
+<line x1="160" y1="88" x2="160" y2="732" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="88" x2="480" y2="732" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="800" y1="88" x2="800" y2="732" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1120" y1="88" x2="1120" y2="732" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="796" y="240" width="8" height="336" fill="#e2e8f1" stroke="#3d4f72" stroke-width="0.8"/>
+<rect x="1116" y="416" width="8" height="116" fill="#e2e8f1" stroke="#3d4f72" stroke-width="0.8"/>
+<rect x="72" y="336" width="44" height="20" rx="2" fill="#f4f7fb" stroke="rgba(26,39,68,0.22)"/><text x="94" y="350" fill="#3d4f72" font-size="10" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.1em">ALT</text>
+<line x1="80" y1="600" x2="1200" y2="600" stroke="rgba(26,39,68,0.35)" stroke-dasharray="4,3"/>
+<rect x="80" y="360" width="128" height="16" fill="#f4f7fb"/><text x="84" y="372" fill="#1a2744" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">[token is valid]</text>
+<rect x="80" y="612" width="200" height="16" fill="#f4f7fb"/><text x="84" y="624" fill="#1a2744" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">[token is fake or expired]</text>
+<line x1="164" y1="156" x2="476" y2="156" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#data-request-arrow)"/>
+<rect x="264" y="132" width="112" height="16" rx="2" fill="#f4f7fb"/><text x="320" y="144" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">1 GET MY TOKEN</text>
+<line x1="476" y1="200" x2="164" y2="200" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#data-request-arrow)"/>
+<rect x="264" y="176" width="112" height="16" rx="2" fill="#f4f7fb"/><text x="320" y="188" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">2 SIGNED TOKEN</text>
+<line x1="164" y1="244" x2="796" y2="244" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#data-request-arrow)"/>
+<rect x="238" y="220" width="164" height="16" rx="2" fill="#f4f7fb"/><text x="320" y="232" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">3 QUERY + KEY + TOKEN</text>
+<path d="M 804 288 H 832 Q 840 288 840 296 V 300 Q 840 308 832 308 H 808" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#data-request-arrow)"/>
+<text x="852" y="302" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">4 CHECK SIGNATURE</text>
+<line x1="804" y1="420" x2="1116" y2="420" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#data-request-arrow)"/>
+<rect x="890" y="396" width="140" height="16" rx="2" fill="#f4f7fb"/><text x="960" y="408" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">5 RUN AS THIS USER</text>
+<path d="M 1116 464 H 1088 Q 1080 464 1080 472 V 476 Q 1080 484 1088 484 H 1112" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#data-request-arrow)"/>
+<text x="1068" y="478" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.04em">6 APPLY RLS</text>
+<line x1="1116" y1="528" x2="804" y2="528" stroke="#1b4f9c" stroke-width="2" marker-end="url(#data-request-accent)"/>
+<rect x="896" y="504" width="128" height="16" rx="2" fill="#f4f7fb"/><text x="960" y="516" fill="#1b4f9c" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">7 ONLY YOUR ROWS</text>
+<line x1="796" y1="572" x2="164" y2="572" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#data-request-arrow)"/>
+<rect x="594" y="548" width="92" height="16" rx="2" fill="#f4f7fb"/><text x="640" y="560" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">8 YOUR DATA</text>
+<line x1="796" y1="672" x2="164" y2="672" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#data-request-arrow)"/>
+<rect x="576" y="648" width="128" height="16" rx="2" fill="#f4f7fb"/><text x="640" y="660" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">9 REJECTED (401)</text>
+<rect x="72" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="72" y="24" width="176" height="64" rx="6" fill="#ffffff" stroke="#1a2744"/>
+<text x="160" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">Linecast app</text><text x="160" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">useUsageQuery</text>
+<rect x="392" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="392" y="24" width="176" height="64" rx="6" fill="#ffffff" stroke="#1a2744"/>
+<text x="480" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">Clerk</text><text x="480" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">sign-in service</text>
+<rect x="712" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="712" y="24" width="176" height="64" rx="6" fill="#ffffff" stroke="#1a2744"/>
+<text x="800" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">Supabase API</text><text x="800" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">checks key + token</text>
+<rect x="1032" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="1032" y="24" width="176" height="64" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c"/>
+<text x="1120" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">Postgres</text><text x="1120" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">tables + RLS</text>
+<line x1="72" y1="752" x2="1208" y2="752" stroke="rgba(26,39,68,0.12)"/>
+<line x1="72" y1="772" x2="104" y2="772" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#data-request-arrow)"/><text x="116" y="776" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">Request or action</text>
+<line x1="312" y1="772" x2="344" y2="772" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#data-request-arrow)"/><text x="356" y="776" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">Reply</text>
+<line x1="552" y1="772" x2="584" y2="772" stroke="#1b4f9c" stroke-width="2" marker-end="url(#data-request-accent)"/><text x="596" y="776" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">The key moment</text>
+<rect x="792" y="764" width="32" height="16" rx="2" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.22)"/><text x="836" y="776" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">ALT: one part happens</text>
+</svg></div>
+<ol><li>The Supabase client calls Clerk's <code>getToken()</code> for each request. Clerk can reuse a token that is still fresh.</li><li>The token is short-lived and holds your user ID, such as <code>sub: user_abc</code>.</li><li>The request carries the publishable key in <code>apikey</code> and the token in <code>Authorization</code>.</li><li>Supabase checks that Clerk really signed the token. This works because you connected the two services.</li><li>The query runs as the <code>authenticated</code> role, with your ID available to policies.</li><li>A policy such as <code>auth.jwt()-&gt;&gt;'sub' = user_id</code> is checked for every row.</li><li><strong>Rows that belong to other people are left out.</strong></li><li>The app gets the result and TanStack Query caches it.</li><li>Nothing is read from the database.</li></ol>
+<p class="note"><strong>Good to know:</strong> This shows how it works when RLS is on with correct policies. The policies aren't in this project, so check them in Supabase. With only the key and no token, a request runs as <code>anon</code>, and correct policies give it nothing.</p>
+<p class="files">Code: <code>src/utils/supabase.ts</code> · <code>src/hooks/use-supabase.ts</code> · <code>src/lib/services/usage.ts</code></p></section><section id="flow-4"><h2>4. Creating a project</h2><p class="intro">&ldquo;Start writing&rdquo; is available only once your account is synced. A failed save always keeps your idea on the page.</p>
+<div class="diagram-container" tabindex="0" role="region" aria-label="Creating a project diagram"><svg viewBox="0 0 1280 688" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="create-project-title create-project-desc">
+<title id="create-project-title">Creating a project</title><desc id="create-project-desc">“Start writing” is available only once your account is synced. A failed save always keeps your idea on the page.</desc><defs>
+<marker id="create-project-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+<marker id="create-project-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+<marker id="create-project-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#3d4f72" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect x="72" y="292" width="1136" height="300" rx="4" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.22)"/>
+<line x1="160" y1="88" x2="160" y2="624" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="88" x2="480" y2="624" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="800" y1="88" x2="800" y2="624" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1120" y1="88" x2="1120" y2="624" stroke="rgba(26,39,68,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="476" y="152" width="8" height="416" fill="#e2e8f1" stroke="#3d4f72" stroke-width="0.8"/>
+<rect x="72" y="292" width="44" height="20" rx="2" fill="#f4f7fb" stroke="rgba(26,39,68,0.22)"/><text x="94" y="306" fill="#3d4f72" font-size="10" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.1em">ALT</text>
+<line x1="80" y1="448" x2="1200" y2="448" stroke="rgba(26,39,68,0.35)" stroke-dasharray="4,3"/>
+<rect x="80" y="316" width="60" height="16" fill="#f4f7fb"/><text x="84" y="328" fill="#1a2744" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">[saved]</text>
+<rect x="80" y="460" width="200" height="16" fill="#f4f7fb"/><text x="84" y="472" fill="#1a2744" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">[save failed or timed out]</text>
+<line x1="164" y1="156" x2="476" y2="156" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#create-project-arrow)"/>
+<rect x="246" y="132" width="148" height="16" rx="2" fill="#f4f7fb"/><text x="320" y="144" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">1 TAP START WRITING</text>
+<path d="M 484 200 H 512 Q 520 200 520 208 V 212 Q 520 220 512 220 H 488" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#create-project-arrow)"/>
+<text x="532" y="214" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.04em">2 CHECK IDEA + ONLINE</text>
+<line x1="484" y1="264" x2="796" y2="264" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#create-project-arrow)"/>
+<rect x="570" y="240" width="140" height="16" rx="2" fill="#f4f7fb"/><text x="640" y="252" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">3 SAVE THE PROJECT</text>
+<line x1="796" y1="376" x2="484" y2="376" stroke="#1b4f9c" stroke-width="2" marker-end="url(#create-project-accent)"/>
+<rect x="588" y="352" width="104" height="16" rx="2" fill="#f4f7fb"/><text x="640" y="364" fill="#1b4f9c" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">4 NEW PROJECT</text>
+<line x1="484" y1="420" x2="1116" y2="420" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#create-project-arrow)"/>
+<rect x="584" y="396" width="112" height="16" rx="2" fill="#f4f7fb"/><text x="640" y="408" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">5 OPEN PROJECT</text>
+<line x1="796" y1="520" x2="484" y2="520" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#create-project-arrow)"/>
+<rect x="610" y="496" width="60" height="16" rx="2" fill="#f4f7fb"/><text x="640" y="508" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">6 ERROR</text>
+<line x1="476" y1="564" x2="164" y2="564" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#create-project-arrow)"/>
+<rect x="256" y="540" width="128" height="16" rx="2" fill="#f4f7fb"/><text x="320" y="552" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">7 SHOW THE ERROR</text>
+<rect x="72" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="72" y="24" width="176" height="64" rx="6" fill="#ffffff" stroke="#1a2744"/>
+<text x="160" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">You</text><text x="160" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">phone or browser</text>
+<rect x="392" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="392" y="24" width="176" height="64" rx="6" fill="#ffffff" stroke="#1a2744"/>
+<text x="480" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">Plan page</text><text x="480" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">plan.tsx</text>
+<rect x="712" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="712" y="24" width="176" height="64" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c"/>
+<text x="800" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">Supabase</text><text x="800" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">projects table</text>
+<rect x="1032" y="24" width="176" height="64" rx="6" fill="#f4f7fb"/><rect x="1032" y="24" width="176" height="64" rx="6" fill="#ffffff" stroke="#1a2744"/>
+<text x="1120" y="52" fill="#1a2744" font-size="15" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" letter-spacing="0">Studio tab</text><text x="1120" y="72" fill="#3d4f72" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0">opens the project</text>
+<line x1="72" y1="644" x2="1208" y2="644" stroke="rgba(26,39,68,0.12)"/>
+<line x1="72" y1="664" x2="104" y2="664" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#create-project-arrow)"/><text x="116" y="668" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">Request or action</text>
+<line x1="312" y1="664" x2="344" y2="664" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#create-project-arrow)"/><text x="356" y="668" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">Reply</text>
+<line x1="552" y1="664" x2="584" y2="664" stroke="#1b4f9c" stroke-width="2" marker-end="url(#create-project-accent)"/><text x="596" y="668" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">The key moment</text>
+<rect x="792" y="656" width="32" height="16" rx="2" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.22)"/><text x="836" y="668" fill="#3d4f72" font-size="12" font-weight="400" font-family="'Geist', system-ui, sans-serif" text-anchor="start" letter-spacing="0">ALT: one part happens</text>
+</svg></div>
+<ol><li>You have entered an idea and picked a format, length and voices.</li><li>With no idea or no connection, the app shows a message and stops here. Nothing is sent, and nothing is saved later.</li><li><code>useCreateProject</code> inserts a row using the key and token from flow 3. Closing the page is blocked, and the request gives up after 20 seconds.</li><li><strong>Supabase returns the new row with its ID.</strong></li><li><code>openProject(id)</code> remembers the project, closes the Plan page and switches to Studio, which is still a placeholder.</li><li>This could be a lost connection, a slow request or an RLS refusal.</li><li>You can try again. Your idea is still there.</li></ol>
+<p class="note"><strong>Good to know:</strong> The browser's back button on web can still leave the page during a save.</p>
+<p class="files">Code: <code>src/app/plan.tsx</code> · <code>src/hooks/mutation/use-create-project.ts</code> · <code>src/lib/services/projects.ts</code> · <code>src/store/studio-store.ts</code></p></section>
+</main></body></html>

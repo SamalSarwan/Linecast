@@ -17,5 +17,6 @@ export const useStudioStore = create<StudioState>()((set) => ({
 
 export function openProject(projectId: string) {
   useStudioStore.getState().setProjectId(projectId);
-  router.navigate("/studio");
+  // Also closes a modal on top of the tabs, where navigate would open a second set of tabs.
+  router.dismissTo("/studio");
 }

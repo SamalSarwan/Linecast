@@ -48,9 +48,16 @@ if (!publishableKey) {
   throw new Error("Add your Clerk Publishable Key to the .env file");
 }
 
+// Lets the upgrade page return to the app after checkout. Expo Go uses exp:// links.
+const APP_PROTOCOLS = __DEV__ ? ["linecast:", "exp:", "exps:"] : ["linecast:"];
+
 export default function RootLayout() {
   return (
-    <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
+    <ClerkProvider
+      publishableKey={publishableKey}
+      tokenCache={tokenCache}
+      allowedRedirectProtocols={APP_PROTOCOLS}
+    >
       <QueryClientProvider client={queryClient}>
         <RootNavigator />
       </QueryClientProvider>
@@ -94,6 +101,11 @@ function RootNavigator() {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Protected guard={isSignedIn}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="settings" options={{ presentation: "modal" }} />
+          <Stack.Screen
+            name="plan"
+            options={{ presentation: "fullScreenModal" }}
+          />
         </Stack.Protected>
 
         <Stack.Protected guard={!isSignedIn}>
